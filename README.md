@@ -53,19 +53,6 @@ secret-santa/
 └── README.md
 ```
 
-## Deployment
-
-The project can be hosted for free using GitHub Pages.
-
-1. Create a GitHub repository.
-2. Upload the project files to the repository's root directory.
-3. Go to **Settings → Pages**.
-4. Select **Deploy from a branch**.
-5. Choose the `main` branch and the `/ (root)` folder.
-6. Save your changes.
-
-GitHub Pages will automatically build and publish the website.
-
 ---
 
 Made for sharing gifts with friends.
