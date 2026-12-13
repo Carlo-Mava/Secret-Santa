@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17352f">
+    <title>Secret Santa — Organizza il tuo Natale</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">Una piccola magia di Natale</div>
+      <h1>🎄 Secret Santa</h1>
+      <p>Un regalo, un amico segreto e tanta curiosità.</p>
+    </header>
+
+    <main>
+      <section id="reveal" class="panel hidden">
+        <div class="gift">🎁</div>
+        <div class="brand reveal-brand">La tua assegnazione segreta</div>
+        <h2 class="reveal-title">Il tuo regalo è per…</h2>
+        <div id="recipient" class="recipient"></div>
+        <p>Mi raccomando: non svelare il tuo Secret Santa!</p>
+        <div class="notice">
+          Questo link è personale. Non inoltrarlo ad altre persone.
+        </div>
+      </section>
+
+      <div id="organizer">
+        <section class="panel">
+          <h2>✨ Crea il tuo gruppo</h2>
+
+          <label for="groupName">Nome del gruppo</label>
+          <input
+            id="groupName"
+            maxlength="60"
+            placeholder="Es. Secret Santa 2026"
+          >
+
+          <div class="row">
+            <div>
+              <label for="eventDate">Data dello scambio (facoltativa)</label>
+              <input id="eventDate" type="date">
+            </div>
+            <div>
+              <label for="budget">Budget indicativo (facoltativo)</label>
+              <input id="budget" maxlength="40" placeholder="Es. 20 €">
+            </div>
+          </div>
+
+          <label for="names">Partecipanti</label>
+          <textarea
+            id="names"
+            placeholder="Un nome per riga&#10;Anna&#10;Luca&#10;Giulia&#10;Marco"
+          ></textarea>
+          <p class="hint">
+            Inserisci almeno 3 partecipanti, uno per riga. I nomi devono
+            essere univoci.
+          </p>
+
+          <div class="actions">
+            <button id="saveBtn" class="secondary">Salva sul dispositivo</button>
+            <button id="loadBtn" class="secondary">Carica dati salvati</button>
+            <span id="saveStatus" class="status"></span>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>🚫 Esclusioni</h2>
+          <p class="hint">
+            Impedisci che due persone si assegnino a vicenda. Puoi aggiungere
+            una sola direzione oppure entrambe.
+          </p>
+
+          <div class="pair">
+            <div>
+              <label for="excludeFrom">Questa persona</label>
+              <select id="excludeFrom">
+                <option value="">Seleziona…</option>
+              </select>
+            </div>
+            <div>
+              <label for="excludeTo">Non può pescare</label>
+              <select id="excludeTo">
+                <option value="">Seleziona…</option>
+              </select>
+            </div>
+            <button id="addExclusion">Aggiungi</button>
+          </div>
+
+          <div class="actions">
+            <button id="addMutual" class="secondary">
+              Aggiungi esclusione reciproca
+            </button>
+          </div>
+          <div id="exclusionList" class="list">
+            <p class="hint">Nessuna esclusione impostata.</p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>🎲 Estrazione</h2>
+          <div class="notice warning">
+            L'estrazione viene eseguita in questo browser. Prima di procedere,
+            controlla partecipanti ed esclusioni. Una volta generati i link,
+            conserva una copia e invia ogni link privatamente.
+          </div>
+
+          <div class="actions">
+            <button id="drawBtn">Genera estrazione e link personali</button>
+            <button id="clearBtn" class="danger">Azzera tutto</button>
+          </div>
+
+          <div id="drawStatus" aria-live="polite"></div>
+
+          <div id="links" class="hidden">
+            <h3 class="links-title">Link personali da consegnare</h3>
+            <p class="hint">
+              Ogni link mostra soltanto il destinatario assegnato a quella
+              persona. Usa il pulsante Copia e invialo privatamente al
+              partecipante corrispondente.
+            </p>
+            <div id="linkList"></div>
+            <div class="actions">
+              <button id="copyAll" class="secondary">Copia elenco link</button>
+              <button id="download" class="secondary">
+                Scarica elenco .txt
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>ℹ️ Come funziona</h2>
+          <ul>
+            <li>Nessun account e nessun dato inviato a un server.</li>
+            <li>
+              I dati del gruppo vengono salvati soltanto nel browser
+              dell'organizzatore.
+            </li>
+            <li>
+              I link personali contengono una singola assegnazione, non
+              l'intera estrazione.
+            </li>
+            <li>
+              Chiunque possieda il link personale può vedere
+              quell'assegnazione: invialo in privato.
+            </li>
+            <li>
+              Se perdi i link generati, dovrai ripetere l'estrazione e
+              inviare i nuovi link.
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      Secret Santa · Realizzato per GitHub Pages · Nessun account richiesto
+    </footer>
+  </body>
+</html>
