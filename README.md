@@ -1,43 +1,71 @@
 # Secret Santa
 
-Sito statico per organizzare un Secret Santa, pubblicabile gratuitamente con
-GitHub Pages.
+A simple web app to organize a Secret Santa with friends. No accounts, no sign-ups and no backend required.
 
-## Struttura dei file
+## Features
 
-- `index.html`: struttura e contenuto della pagina.
-- `styles.css`: stili grafici e layout responsive.
-- `script.js`: logica dell'applicazione e gestione dell'estrazione.
+- Add participants to your group.
+- Randomly assign each participant someone to buy a gift for.
+- Set exclusions to prevent specific people from being matched (for example, couples or family members).
+- Generate a unique link for each participant to reveal their assignment.
+- Save group details locally in your browser.
+- Copy individual links or export all links to a text file.
+- Responsive layout for desktop and mobile devices.
 
-## Pubblicazione su GitHub Pages
+## How to use
 
-1. Crea un repository GitHub, ad esempio `secret-santa`.
-2. Carica i tre file nella cartella principale del repository.
-3. Apri **Settings → Pages**.
-4. In **Build and deployment**, scegli **Deploy from a branch**.
-5. Seleziona il branch `main` e la cartella `/ (root)`, poi salva.
-6. Attendi la pubblicazione: GitHub mostrerà l'indirizzo del sito nella
-   sezione Pages.
+1. Open the website.
+2. Enter a group name and add participants, one per line.
+3. Add any exclusions you need.
+4. Run the draw.
+5. Copy each participant's personal link.
+6. Send the links privately to the corresponding participants.
 
-## Utilizzo
+Each participant can open their link to find out who they have been assigned, without creating an account.
 
-1. Apri il sito e inserisci il nome del gruppo e i partecipanti, uno per riga.
-2. Aggiungi le esclusioni direzionali oppure reciproche.
-3. Premi **Genera estrazione e link personali**.
-4. Copia e invia privatamente a ogni persona il link corrispondente al suo nome.
-5. Conserva anche il file TXT con tutti i link.
+## Privacy
 
-## Limiti della versione senza backend
+The app is entirely client-side and does not use a database or backend.
 
-- Non esiste un database condiviso: il salvataggio avviene nel `localStorage`
-  del browser dell'organizzatore.
-- Le assegnazioni vengono incorporate nei singoli link. Non è possibile
-  revocare o cambiare un link già inviato senza rifare l'estrazione.
-- Chiunque riceva o veda un link personale può leggere quell'assegnazione.
-  I link vanno quindi inviati privatamente.
-- Il sito non invia email o messaggi automaticamente.
-- Il budget e la data sono informazioni organizzative e non vengono mostrati
-  nella pagina di assegnazione.
+- Group details are stored locally in the organizer's browser.
+- Each assignment is included in its participant's personal link.
+- No group data is sent to an application server.
+- Personal links should only be shared with the intended recipient.
 
-Nessun dato viene trasmesso a un server applicativo: GitHub Pages serve
-soltanto i file statici.
+**Note:** Personal links contain encoded, not encrypted, data. Anyone with access to a link can view the corresponding assignment.
+
+## Built with
+
+- HTML5
+- CSS3
+- JavaScript
+- LocalStorage API
+- Web Crypto API
+- GitHub Pages
+
+## Project structure
+
+```text
+secret-santa/
+├── index.html
+├── styles.css
+├── script.js
+└── README.md
+```
+
+## Deployment
+
+The project can be hosted for free using GitHub Pages.
+
+1. Create a GitHub repository.
+2. Upload the project files to the repository's root directory.
+3. Go to **Settings → Pages**.
+4. Select **Deploy from a branch**.
+5. Choose the `main` branch and the `/ (root)` folder.
+6. Save your changes.
+
+GitHub Pages will automatically build and publish the website.
+
+---
+
+Made for sharing gifts with friends.
